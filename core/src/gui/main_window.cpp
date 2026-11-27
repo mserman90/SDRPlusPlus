@@ -13,6 +13,7 @@
 #include <config.h>
 #include <signal_path/signal_path.h>
 #include <core.h>
+#include <utils/i18n.h>
 #include <gui/menus/source.h>
 #include <gui/menus/display.h>
 #include <gui/menus/bandplan.h>
@@ -501,12 +502,12 @@ void MainWindow::draw() {
             firstMenuRender = false;
         }
 
-        if (ImGui::CollapsingHeader("Debug")) {
+        if (ImGui::CollapsingHeader(_TR("Debug##sdrpp_debug"))) {
             ImGui::Text("Frame time: %.3f ms/frame", ImGui::GetIO().DeltaTime * 1000.0f);
             ImGui::Text("Framerate: %.1f FPS", ImGui::GetIO().Framerate);
             ImGui::Text("Center Frequency: %.0f Hz", gui::waterfall.getCenterFrequency());
             ImGui::Text("Source name: %s", sourceName.c_str());
-            ImGui::Checkbox("Show demo window", &demoWindow);
+            ImGui::Checkbox(_TR("Show demo window"), &demoWindow);
             ImGui::Text("ImGui version: %s", ImGui::GetVersion());
 
             // ImGui::Checkbox("Bypass buffering", &sigpath::iqFrontEnd.inputBuffer.bypass);
@@ -522,8 +523,8 @@ void MainWindow::draw() {
                 firstMenuRender = true;
             }
 
-            ImGui::Checkbox("WF Single Click", &gui::waterfall.VFOMoveSingleClick);
-            ImGui::Checkbox("Lock Menu Order", &gui::menu.locked);
+            ImGui::Checkbox(_TR("WF Single Click"), &gui::waterfall.VFOMoveSingleClick);
+            ImGui::Checkbox(_TR("Lock Menu Order"), &gui::menu.locked);
 
             ImGui::Spacing();
         }

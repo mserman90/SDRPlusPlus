@@ -7,6 +7,7 @@
 #include <gui/icons.h>
 #include <version.h>
 #include <utils/flog.h>
+#include <utils/i18n.h>
 #include <gui/widgets/bandplan.h>
 #include <stb_image.h>
 #include <config.h>
@@ -228,6 +229,7 @@ int sdrpp_main(int argc, char* argv[]) {
 
     // Themes
     defConfig["theme"] = "Dark";
+    defConfig["language"] = "tr_TR";
 #ifdef __ANDROID__
     defConfig["uiScale"] = 3.0f;
 #else
@@ -356,6 +358,15 @@ int sdrpp_main(int argc, char* argv[]) {
     // Load UI scaling
     style::uiScale = core::configManager.conf["uiScale"];
 
+    // Load language (default Turkish)
+    if (core::configManager.conf.contains("language")) {
+        std::string langCode = core::configManager.conf["language"];
+        i18n::setLanguage(langCode);
+    }
+    else {
+        i18n::setLanguage(i18n::LANG_TR);
+    }
+
     core::configManager.release(true);
 
     if (serverMode) { return server::main(); }
@@ -383,15 +394,15 @@ int sdrpp_main(int argc, char* argv[]) {
     thememenu::init(resDir);
     LoadingScreen::init();
 
-    LoadingScreen::show("Loading icons");
+    LoadingScreen::show(_TR("Loading icons"));
     flog::info("Loading icons");
     if (!icons::load(resDir)) { return -1; }
 
-    LoadingScreen::show("Loading band plans");
+    LoadingScreen::show(_TR("Loading band plans"));
     flog::info("Loading band plans");
     bandplan::loadFromDir(resDir + "/bandplans");
 
-    LoadingScreen::show("Loading band plan colors");
+    LoadingScreen::show(_TR("Loading band plan colors"));
     flog::info("Loading band plans color table");
     bandplan::loadColorTable(bandColors);
 

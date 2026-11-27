@@ -7,6 +7,7 @@
 #include <utils/flog.h>
 #include <gui/gui.h>
 #include <gui/style.h>
+#include <utils/i18n.h>
 
 float DEFAULT_COLOR_MAP[][3] = {
     { 0x00, 0x00, 0x20 },
@@ -486,19 +487,19 @@ namespace ImGui {
                     if (ImGui::GetIO().KeyCtrl) {
                         ImGui::Separator();
                         printAndScale(_vfo->generalOffset + centerFreq, buf);
-                        ImGui::Text("Frequency: %sHz", buf);
+                        ImGui::Text("%s: %sHz", _TR("Frequency"), buf);
                         printAndScale(_vfo->bandwidth, buf);
-                        ImGui::Text("Bandwidth: %sHz", buf);
-                        ImGui::Text("Bandwidth Locked: %s", _vfo->bandwidthLocked ? "Yes" : "No");
+                        ImGui::Text("%s: %sHz", _TR("Bandwidth"), buf);
+                        ImGui::Text("%s: %s", _TR("Bandwidth Locked"), _vfo->bandwidthLocked ? _TR("Yes") : _TR("No"));
 
                         float strength, snr;
                         if (calculateVFOSignalInfo(waterfallVisible ? &rawFFTs[currentFFTLine * rawFFTSize] : rawFFTs, _vfo, strength, snr)) {
-                            ImGui::Text("Strength: %0.1fdBFS", strength);
-                            ImGui::Text("SNR: %0.1fdB", snr);
+                            ImGui::Text("%s: %0.1fdBFS", _TR("Strength"), strength);
+                            ImGui::Text("%s: %0.1fdB", _TR("SNR"), snr);
                         }
                         else {
-                            ImGui::TextUnformatted("Strength: ---.-dBFS");
-                            ImGui::TextUnformatted("SNR: ---.-dB");
+                            ImGui::Text("%s: ---.-dBFS", _TR("Strength"));
+                            ImGui::Text("%s: ---.-dB", _TR("SNR"));
                         }
                     }
 

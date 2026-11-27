@@ -15,6 +15,7 @@
 #include <core.h>
 #include <stdint.h>
 #include <utils/optionlist.h>
+#include <utils/i18n.h>
 #include "radio_interface.h"
 #include "demod.h"
 
@@ -227,7 +228,7 @@ private:
         ImGui::EndGroup();
 
         if (!_this->bandwidthLocked) {
-            ImGui::LeftLabel("Bandwidth");
+            ImGui::LeftLabel(_TR("Bandwidth"));
             ImGui::SetNextItemWidth(menuWidth - ImGui::GetCursorPosX());
             if (ImGui::InputFloat(("##_radio_bw_" + _this->name).c_str(), &_this->bandwidth, 1, 100, "%.0f")) {
                 _this->bandwidth = std::clamp<float>(_this->bandwidth, _this->minBandwidth, _this->maxBandwidth);
@@ -236,7 +237,7 @@ private:
         }
 
         // VFO snap interval
-        ImGui::LeftLabel("Snap Interval");
+        ImGui::LeftLabel(_TR("Snap Interval"));
         ImGui::SetNextItemWidth(menuWidth - ImGui::GetCursorPosX());
         if (ImGui::InputInt(("##_radio_snap_" + _this->name).c_str(), &_this->snapInterval, 1, 100)) {
             if (_this->snapInterval < 1) { _this->snapInterval = 1; }
@@ -248,7 +249,7 @@ private:
 
         // Deemphasis mode
         if (_this->deempAllowed) {
-            ImGui::LeftLabel("De-emphasis");
+            ImGui::LeftLabel(_TR("De-emphasis"));
             ImGui::SetNextItemWidth(menuWidth - ImGui::GetCursorPosX());
             if (ImGui::Combo(("##_radio_wfm_deemp_" + _this->name).c_str(), &_this->deempId, _this->deempModes.txt)) {
                 _this->setDeemphasisMode(_this->deempModes[_this->deempId]);
@@ -257,14 +258,14 @@ private:
 
         // Squelch
         if (_this->squelchAllowed) {
-            ImGui::LeftLabel("Squelch Mode");
+            ImGui::LeftLabel(_TR("Squelch Mode"));
             ImGui::FillWidth();
             if (ImGui::Combo(("##_radio_sqelch_mode_" + _this->name).c_str(), &_this->squelchModeId, _this->squelchModes.txt)) {
                 _this->setSquelchMode(_this->squelchModes[_this->squelchModeId]);
             }
             switch (_this->squelchModes[_this->squelchModeId]) {
             case SQUELCH_MODE_POWER:
-                ImGui::LeftLabel("Squelch Level");
+                ImGui::LeftLabel(_TR("Squelch Level"));
                 ImGui::FillWidth();
                 if (ImGui::SliderFloat(("##_radio_sqelch_lvl_" + _this->name).c_str(), &_this->squelchLevel, _this->MIN_SQUELCH, _this->MAX_SQUELCH, "%.3fdB")) {
                     _this->setSquelchLevel(_this->squelchLevel);

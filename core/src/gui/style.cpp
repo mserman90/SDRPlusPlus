@@ -30,6 +30,12 @@ namespace style {
         ImFontGlyphRangesBuilder baseBuilder;
         baseBuilder.AddRanges(fonts->GetGlyphRangesDefault());
         baseBuilder.AddRanges(fonts->GetGlyphRangesCyrillic());
+        static const ImWchar turkishRanges[] = {
+            0x0100, 0x017F, // Latin Extended-A (covers Ğ, ğ, İ, ı, Ş, ş etc.)
+            0
+        };
+        baseBuilder.AddRanges(turkishRanges);
+        baseBuilder.AddText(u8"çÇğĞıİöÖşŞüÜ");
         baseBuilder.BuildRanges(&baseRanges);
 
         // Create big font range

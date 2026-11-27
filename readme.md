@@ -1,5 +1,11 @@
 # SDR++, The bloat-free SDR software<br>
 
+<div align="center">
+
+**Language / Dil:** [English](readme.md) | [Türkçe](README.tr.md)
+
+</div>
+
 ![Screenshot](https://i.imgur.com/Ter2MQJ.png)
 SDR++ is a cross-platform and open source SDR software with the aim of being bloat free and simple to use.
 
@@ -18,6 +24,15 @@ SDR++ is a cross-platform and open source SDR software with the aim of being blo
 * Cross-platform (Windows, Linux, MacOS and BSD)
 * Full waterfall update when possible. Makes browsing signals easier and more pleasant
 * Modular design (easily write your own plugins)
+* Multi-language support (Turkish & English, with **Turkish as default**)
+
+## Language Selection / Dil Seçimi
+
+SDR++ supports Turkish and English with **Turkish configured as the default language**.
+To change the language at runtime:
+1. Open the **Display** (Görünüm) menu on the left side panel.
+2. Select your preferred language (**Türkçe** or **English**) from the **Language** (Dil) dropdown.
+3. The UI text updates immediately and the selection is saved automatically in `config.json`.
 
 # Installing
 

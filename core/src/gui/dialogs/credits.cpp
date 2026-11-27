@@ -5,6 +5,7 @@
 #include <config.h>
 #include <credits.h>
 #include <version.h>
+#include <utils/i18n.h>
 
 namespace credits {
     ImFont* bigFont;
@@ -32,29 +33,29 @@ namespace credits {
         ImGui::Spacing();
         ImGui::Spacing();
 
-        ImGui::TextUnformatted("This software is brought to you by Alexandre Rouma (ON5RYZ) with the help of\n\n");
+        ImGui::TextUnformatted(_TR("This software is brought to you by Alexandre Rouma (ON5RYZ) with the help of\n\n"));
 
         ImGui::Columns(4, "CreditColumns", true);
 
-        ImGui::TextUnformatted("Contributors");
+        ImGui::TextUnformatted(_TR("Contributors"));
         for (int i = 0; i < sdrpp_credits::contributorCount; i++) {
             ImGui::BulletText("%s", sdrpp_credits::contributors[i]);
         }
 
         ImGui::NextColumn();
-        ImGui::TextUnformatted("Libraries");
+        ImGui::TextUnformatted(_TR("Libraries"));
         for (int i = 0; i < sdrpp_credits::libraryCount; i++) {
             ImGui::BulletText("%s", sdrpp_credits::libraries[i]);
         }
 
         ImGui::NextColumn();
-        ImGui::TextUnformatted("Hardware Donators");
+        ImGui::TextUnformatted(_TR("Hardware Donators"));
         for (int i = 0; i < sdrpp_credits::hardwareDonatorCount; i++) {
             ImGui::BulletText("%s", sdrpp_credits::hardwareDonators[i]);
         }
 
         ImGui::NextColumn();
-        ImGui::TextUnformatted("Patrons");
+        ImGui::TextUnformatted(_TR("Patrons"));
         for (int i = 0; i < sdrpp_credits::patronCount; i++) {
             ImGui::BulletText("%s", sdrpp_credits::patrons[i]);
         }
